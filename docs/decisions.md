@@ -8,4 +8,4 @@ None are pre-approved by this template. Ask the user directly when the answer is
 
 ## Android baseline
 
-The owner requested the private Android repository and native guest and host flows on the existing website backend. Preserve masked replay and authenticated email tagging in Dynatrace. Keep user identifiers out of Analytics. AI provider, costs and retention are pending #5. License and distribution remain undecided.
+The Android repository is public. The owner requested native guest and host flows on the existing website backend. Preserve masked replay and authenticated email tagging in Dynatrace. Keep user identifiers out of Analytics. AI provider, costs and retention are pending #5. License and distribution remain undecided.

@@ -160,7 +160,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(good.returncode,0)
         self.assertEqual(calls.read_text(encoding='utf-8').splitlines(), [
             'scripts/check_foundation.py', 'scripts/check_links.py', 'scripts/check_docs_impact.py',
-            'scripts/build_public_docs.py', '-m unittest discover -s tests -v',
+            'scripts/check_skill_updates.py', 'scripts/build_public_docs.py', '-m unittest discover -s tests -v',
         ])
         calls.write_text('', encoding='utf-8', newline='\n');env['CHECK_LINK_EXIT']='3'
         bad=subprocess.run(['sh',str(ROOT/'scripts/check.sh')],env=env,capture_output=True, timeout=10)

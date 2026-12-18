@@ -1,5 +1,7 @@
-# Android continuation
+# Android handoff
 
-[Baseline #3](https://github.com/ArohaRetreat/android/issues/3) imports 0.1.9 build 10 from the saved Gradle project on top of 8b5e881. Source was recovered from the design workspace while the network mount was unavailable. See the linked PR for exact commit, checks and merge state.
+Reviewed [0aeac02](https://github.com/ArohaRetreat/android/commit/0aeac02ff9131f99fab39c63d6a707492f05548e) for [#18](https://github.com/ArohaRetreat/android/issues/18). [PR #16](https://github.com/ArohaRetreat/android/pull/16) merged 0.1.9 build 10 into main. The repository and board are public.
 
-Production debug, emulator debug and emulator instrumentation APKs compiled locally. Device execution, telemetry acceptance and Play submission are outside this import. Follow #11–14 for those gates. Chat uses local rules. Resolve #5 before integrating a model under #4.
+The import matched 93 saved build inputs. Production debug, emulator debug and instrumentation APKs compiled locally. No runtime code changed in this maintenance update. No new device run or Play rollout.
+
+Chat still matches local phrases. Resolve [provider approval](https://github.com/ArohaRetreat/android/issues/5) before integration. Open checks include frame timing (#11), shared booking flows (#12), telemetry (#13), Play eligibility (#14) and hosted Android compilation (#17).

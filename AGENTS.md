@@ -7,3 +7,7 @@
 ## Routing
 
 Start with [App Launchpad](.agents/skills/app-launchpad/SKILL.md) and [getting started](docs/getting-started.md). Use the [catalog](skills/README.md) to identify the affected service and [policy owner](docs/policy-map.md).
+
+## Every repository update
+
+Update the affected service's SKILL.md and continuation.md under [skills](skills/README.md) in the same PR, including documentation and maintenance changes. Record the actual change, checks and remaining work. Follow the catalog routing and review the content before merging.

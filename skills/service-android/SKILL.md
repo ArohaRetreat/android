@@ -12,3 +12,11 @@ Owner is ArohaRetreat. Read the [continuation](continuation.md) and [build guide
 - Run NativeSmoke on the emulator variant. Verify routes, accent persistence, sign-out and guest/host isolation. Measure release frame timing on hardware separately.
 - Inspect Monitoring and production AppAnalytics on startup. Check masked replay, authenticated identity, action and booking events with synthetic accounts. If signals are absent check consent, variant and ingestion before retrying. Never log credentials or messages.
 - Build with the Gradle wrapper. Keep signing settings local. No store CI or cloud provisioning authorized. For a regression revert the offending change, rebuild with a higher version code and verify before any authorized rollout.
+
+## 0.1.9 maintenance
+
+Use the [Android handoff](continuation.md) for current scope. Update this guide and that record together on every Android change.
+
+- For a new chat action, inspect ArohaChat, the role gate in MainActivity and the request in NativeSession. Exercise denied host access and repeated confirmation. Local phrase matching remains the shipped source behavior until the [AI epic](https://github.com/ArohaRetreat/android/issues/4) gates pass.
+- For theme or motion changes test splash, guest and host screens and the chat dock. Run the appearance, setAccent and verifyAccent suites across a restart. Check launcher icons separately from the accent.
+- For booking changes verify BookingUpdates and both sides of the reservation using fictional accounts. Keep device evidence, personal information and credentials out of the public repository and issue tracker.

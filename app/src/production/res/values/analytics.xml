@@ -1,0 +1,4 @@
+<resources>
+    <item type="string" name="google_app_id">@string/firebase_app_id</item>
+    <item type="string" name="google_api_key">@string/firebase_api_key</item>
+</resources>

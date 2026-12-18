@@ -1,0 +1,22 @@
+buildscript {
+    repositories { mavenCentral(); google() }
+    dependencies { classpath 'com.dynatrace.tools.android:gradle-plugin:8.353.1.1007' }
+}
+plugins { id 'com.android.application' version '9.1.1' apply false }
+
+apply plugin: 'com.dynatrace.instrumentation'
+dynatrace {
+    configurations {
+        aroha {
+            autoStart {
+                applicationId '73fad360-e000-46d5-8cc0-3be0d421bc2e'
+                beaconUrl 'https://bf12470wrz.bf.dynatrace.com/mbeacon'
+            }
+            userOptIn true
+            agentBehavior.startupLoadBalancing true
+            agentBehavior.startupWithGrailEnabled true
+            sessionReplay.enabled true
+            webRequests { tracestateKeyPrefix 'b5f7e340-6cd88521' }
+        }
+    }
+}

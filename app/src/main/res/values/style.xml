@@ -1,0 +1,8 @@
+<resources>
+<string name="app_name">Aroha Retreat</string>
+<style name="Aroha" parent="android:style/Theme.Material.NoActionBar">
+<item name="android:windowBackground">#401b34</item>
+<item name="android:windowNoTitle">true</item>
+<item name="android:fontFamily">sans</item>
+</style>
+</resources>

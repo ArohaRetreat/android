@@ -1,37 +1,37 @@
 {
   "$schema": "schemas/project.schema.json",
   "schemaVersion": 1,
-  "name": null,
+  "name": "Aroha Retreat Android",
   "template": {
     "repository": "theharithsa/app-launchpad-template",
-    "revision": null,
+    "revision": "bad1c398767d43630b45617cdf18d984ed3606b1",
     "version": "1.18.0"
   },
   "decisions": {
     "product": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Native guest and host workspaces",
+      "approval": "Owner instructions for the existing Android app, recorded in docs/decisions.md"
     },
     "stack": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Native Android and shared website API",
+      "approval": "Owner instructions for the existing Android app, recorded in docs/decisions.md"
     },
     "hosting": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Existing Aroha Retreat backend",
+      "approval": "Owner instructions for the existing Android app, recorded in docs/decisions.md"
     },
     "privacy": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Mask sensitive replay data and keep documents outside chat",
+      "approval": "Owner instructions for the existing Android app, recorded in docs/decisions.md"
     },
     "observability": {
-      "status": "needs-user-input",
-      "value": null,
-      "approval": null
+      "status": "approved",
+      "value": "Dynatrace and Firebase Analytics",
+      "approval": "Owner instructions for the existing Android app, recorded in docs/decisions.md"
     },
     "license": {
       "status": "needs-user-input",

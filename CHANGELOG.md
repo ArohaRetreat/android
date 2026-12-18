@@ -1,3 +1,7 @@
-# Changelog
+# Android changelog
 
-The current template version and migration history are recorded in [docs/template-changelog.md](docs/template-changelog.md). Generated applications may use this root file for their own releases; keep template provenance separate.
+## 0.1.9 (10)
+
+Imported the existing native guest and host workspaces, local chat, six accent choices, launcher selection and emulator checks. No Play rollout accompanies this source import.
+
+[App Launchpad history](docs/template-changelog.md)

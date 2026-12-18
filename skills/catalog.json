@@ -100,6 +100,18 @@
         "app-launchpad",
         "ian-xiaohei-illustrations"
       ]
+    },
+    {
+      "id": "service-android",
+      "kind": "service",
+      "path": "skills/service-android/SKILL.md",
+      "description": "Maintain native Android views, backend integration, appearance, telemetry, tests and packaging. Use for Android changes. Route website implementations to their own repository.",
+      "dependsOn": [
+        "project-implementation",
+        "project-testing",
+        "project-deployment",
+        "project-observability"
+      ]
     }
   ],
   "services": [
@@ -118,8 +130,8 @@
         "scripts/add_service_skill.py",
         "scripts/repository_ruleset.py"
       ],
-      "owner": null,
-      "status": "planned",
+      "owner": "ArohaRetreat",
+      "status": "active",
       "dependsOn": [],
       "contracts": [
         "schemas/catalog.schema.json",
@@ -131,7 +143,31 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": null
+      "lastReviewedRevision": "8b5e8815d842fdd6c2767ad3f2e87aca33f4dae9"
+    },
+    {
+      "id": "android",
+      "skillId": "service-android",
+      "sourcePaths": [
+        "app"
+      ],
+      "entrypoints": [
+        "app/src/main/java/com/aroharetreat/app/MainActivity.java",
+        "app/src/main/java/com/aroharetreat/app/LauncherActivity.java"
+      ],
+      "owner": "ArohaRetreat",
+      "status": "active",
+      "dependsOn": [],
+      "contracts": [
+        "app/src/main/AndroidManifest.xml",
+        "app/build.gradle",
+        "docs/android.md"
+      ],
+      "testCommands": [
+        "./gradlew :app:assembleEmulatorDebug :app:assembleEmulatorDebugAndroidTest"
+      ],
+      "continuation": "skills/service-android/continuation.md",
+      "lastReviewedRevision": "8b5e8815d842fdd6c2767ad3f2e87aca33f4dae9"
     }
   ]
 }

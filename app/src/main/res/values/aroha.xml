@@ -1,0 +1,8 @@
+<resources>
+    <color name="tile_midnight">#102F49</color>
+    <color name="tile_porcelain">#FCF6EA</color>
+    <color name="tile_grove">#124B43</color>
+    <color name="tile_lagoon">#A6DED8</color>
+    <color name="tile_orchid">#392D57</color>
+    <color name="tile_clay">#A64132</color>
+</resources>

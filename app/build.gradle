@@ -1,0 +1,56 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.aroharetreat.app'
+    compileSdk 37
+    ndkVersion "28.2.13676358"
+    defaultConfig {
+        applicationId 'com.aroharetreat.app'
+        minSdk 29
+        targetSdk 37
+        versionCode 10
+        testInstrumentationRunner 'com.aroharetreat.app.NativeSmoke'
+        buildConfigField 'String', 'ANDROID_APP_ID', '"' + providers.gradleProperty('arohaAndroidAppId').getOrElse('') + '"'
+        versionName "0.1.9"
+        buildConfigField 'String', 'WEB_CLIENT', '"' + providers.gradleProperty('arohaWebClient').getOrElse('187330046708-nftibt0je9g99sdesab690o231kc4viu.apps.googleusercontent.com') + '"'
+    }
+    if (System.getenv('AROHA_UPLOAD_STORE') && System.getenv('AROHA_UPLOAD_PASSWORD')) {
+        signingConfigs {
+            upload {
+                storeFile file(System.getenv('AROHA_UPLOAD_STORE'))
+                storePassword System.getenv('AROHA_UPLOAD_PASSWORD')
+                keyAlias 'aroha-upload'
+                keyPassword System.getenv('AROHA_UPLOAD_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.upload
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk.debugSymbolLevel = 'SYMBOL_TABLE'
+        }
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions 'environment'
+    productFlavors {
+        production { dimension 'environment'; buildConfigField 'boolean','LOCAL','false' }
+        emulator { dimension 'environment'; applicationIdSuffix '.local'; buildConfigField 'boolean','LOCAL','true' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// All screens are native. The optional browser integration is unused.
+configurations.configureEach {
+    exclude group: 'androidx.webkit', module: 'webkit'
+}
+dependencies {
+    implementation 'androidx.activity:activity:1.12.3'
+    implementation 'androidx.credentials:credentials:1.6.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
+    productionImplementation 'com.google.firebase:firebase-analytics:24.0.0'
+    implementation 'com.google.android.gms:play-services-tasks:18.4.0'
+}

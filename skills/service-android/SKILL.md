@@ -1,0 +1,14 @@
+---
+name: service-android
+description: Maintain native Android views, backend integration, appearance, telemetry, tests and packaging. Use for Android changes. Route website implementations to their own repository.
+---
+
+# Android
+
+Owner is ArohaRetreat. Read the [continuation](continuation.md) and [build guide](../../docs/android.md).
+
+- LauncherActivity and MainActivity own startup and workspace navigation. NativeViews and Accent own visual presentation. Preserve system appearance, dark mode, six accents and launcher aliases.
+- NativeSession and ResortAuth use the website API and Firebase identity. Enforce host access server-side. Keep document handling outside ArohaChat. Confirm writes, isolate sessions and clear state on sign-out. DemoStay uses fictional data. No database migration in this import.
+- Run NativeSmoke on the emulator variant. Verify routes, accent persistence, sign-out and guest/host isolation. Measure release frame timing on hardware separately.
+- Inspect Monitoring and production AppAnalytics on startup. Check masked replay, authenticated identity, action and booking events with synthetic accounts. If signals are absent check consent, variant and ingestion before retrying. Never log credentials or messages.
+- Build with the Gradle wrapper. Keep signing settings local. No store CI or cloud provisioning authorized. For a regression revert the offending change, rebuild with a higher version code and verify before any authorized rollout.

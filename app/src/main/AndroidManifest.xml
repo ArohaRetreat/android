@@ -1,0 +1,60 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <application android:label="@string/app_name" android:icon="@drawable/retreat" android:allowBackup="false" android:theme="@style/Aroha" android:usesCleartextTraffic="false">
+        <service android:name=".BookingUpdates" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:launchMode="singleTop"/>
+        <activity android:name=".LauncherActivity" android:exported="false" android:taskAffinity=""
+            android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.NoDisplay"/>
+        <activity-alias android:name=".Launcher_auto" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="true" android:icon="@drawable/retreat">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_midnight" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_midnight">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_porcelain" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_porcelain">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_grove" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_grove">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_lagoon" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_lagoon">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_orchid" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_orchid">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Launcher_clay" android:targetActivity=".LauncherActivity"
+            android:exported="true" android:enabled="false" android:icon="@drawable/retreat_clay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

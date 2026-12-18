@@ -1,0 +1,5 @@
+<resources>
+    <string translatable="false" name="firebase_api_key">AIzaSyCO1SigNo-XgxYexpzLQ1MdLASKst7L31o</string>
+    <string translatable="false" name="firebase_app_id">1:187330046708:android:f39f716eb20f3e6e598ca1</string>
+    <string translatable="false" name="project_id">aroha-retreat</string>
+</resources>

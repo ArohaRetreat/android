@@ -9,8 +9,8 @@
 
 ## Android workflow
 
-Use [Aroha Retreat](https://github.com/orgs/ArohaRetreat/projects/1) with the Android repository filter. Keep private details in repository issues. Use [planning](https://github.com/orgs/ArohaRetreat/projects/1/views/9), [milestones](https://github.com/orgs/ArohaRetreat/projects/1/views/7), [roadmap](https://github.com/orgs/ArohaRetreat/projects/1/views/4) and [Kanban](https://github.com/orgs/ArohaRetreat/projects/1/views/8).
+Use [Aroha Retreat](https://github.com/orgs/ArohaRetreat/projects/1) with the Android repository filter. Keep private details out of public issues and board fields. Use [planning](https://github.com/orgs/ArohaRetreat/projects/1/views/9), [milestones](https://github.com/orgs/ArohaRetreat/projects/1/views/7), [roadmap](https://github.com/orgs/ArohaRetreat/projects/1/views/4) and [Kanban](https://github.com/orgs/ArohaRetreat/projects/1/views/8).
 
 Choose a native type, acceptance checks, outcome milestone and iteration. Record dependencies and keep cross-sprint parents unscheduled. Branch from main using the issue number. Link the PR, test both roles and update the service continuation. Close only accepted scope. Main receives reviewed code. Store distribution requires separate authorization.
 
-[Setup #15](https://github.com/ArohaRetreat/android/issues/15) tracks automation verification. The organization plan denied the branch rules API. Verify required checks manually before merging.
+[Setup #15](https://github.com/ArohaRetreat/android/issues/15) tracks automation verification. No active branch rules were returned after publication. Verify required checks manually before merging.

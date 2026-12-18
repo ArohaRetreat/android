@@ -128,7 +128,8 @@
         "scripts/check_docs_impact.py",
         "scripts/build_public_docs.py",
         "scripts/add_service_skill.py",
-        "scripts/repository_ruleset.py"
+        "scripts/repository_ruleset.py",
+        "scripts/check_skill_updates.py"
       ],
       "owner": "ArohaRetreat",
       "status": "active",
@@ -143,7 +144,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "8b5e8815d842fdd6c2767ad3f2e87aca33f4dae9"
+      "lastReviewedRevision": "0aeac02ff9131f99fab39c63d6a707492f05548e"
     },
     {
       "id": "android",
@@ -167,7 +168,7 @@
         "./gradlew :app:assembleEmulatorDebug :app:assembleEmulatorDebugAndroidTest"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "8b5e8815d842fdd6c2767ad3f2e87aca33f4dae9"
+      "lastReviewedRevision": "0aeac02ff9131f99fab39c63d6a707492f05548e"
     }
   ]
 }

@@ -21,3 +21,7 @@ Updated: name the affected guides or link to their changes.
 No change: explain why the existing documentation still applies.
 For new or materially changed public guides, link the first-time reader walkthrough evidence. Include the applicable user and developer paths, tested source, and observed outcomes.
 -->
+
+## Skills upkeep
+
+- [ ] Updated each affected service's SKILL.md and continuation.md with the change, checks and remaining work. Reviewed catalog ownership and revision.

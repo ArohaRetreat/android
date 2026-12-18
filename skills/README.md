@@ -20,3 +20,14 @@ Replace arguments with the actual architecture. The command creates a planned se
 - [Policy ownership map](../docs/policy-map.md) routes cross-cutting rules.
 - [Synthetic examples](../examples/README.md) demonstrate completed shapes; they are not registered services or actual evidence.
 - Run `sh scripts/check.sh`. See [checks](../docs/testing.md) and [inventory](../docs/services.md).
+
+## Required on every update
+
+Edit both files for each affected service in the same change. Describe the current behavior or procedure in the skill and record the issue, reviewed source, checks and open questions in the continuation. Keep catalog paths, commands and reviewed revisions accurate. Use the existing reviewed commit as the revision, since the new commit cannot reference its own hash.
+
+| Changes | Guidance | Handoff |
+| --- | --- | --- |
+| App, Gradle, Android build scripts or Android guide | [Android](service-android/SKILL.md) | [Android status](service-android/continuation.md) |
+| CI, repository tools, tests and general maintenance | [Foundation](service-foundation-tooling/SKILL.md) | [Foundation status](service-foundation-tooling/continuation.md) |
+
+For mixed changes update both pairs. General documentation alone uses the foundation pair. Run `python3 scripts/check_skill_updates.py origin/main` after staging new files. CI checks the PR diff and pushes to main. Reviewers check accuracy and reject cosmetic edits.

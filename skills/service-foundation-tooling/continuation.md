@@ -1,9 +1,7 @@
-# Foundation tooling continuation
+# Foundation handoff
 
-Inherited template tooling is ready for a local foundation check. The new repository's owner, CI results, ruleset and Project settings need their own evidence.
+[PR #16](https://github.com/ArohaRetreat/android/pull/16) merged at 0aeac02 after seven passing checks. The repository and [project](https://github.com/orgs/ArohaRetreat/projects/1) are public. The project applied Done to the merged PR and closed issue. Confirm auto-add separately under #15.
 
-- Run sh scripts/check.sh on the current source. Confirm the required check and branch rules on GitHub if configured.
-- Record the reviewer, source SHA, check links and any pending setup in this file. Set the service owner and status in the catalog after verification.
-- Change tooling through an issue-linked PR. If service registration stops midway, inspect the working tree and active processes before recovering a stale catalog lock.
+[Issue #18](https://github.com/ArohaRetreat/android/issues/18) adds per-change service documentation checks to the existing Foundation workflow. Review the linked PR for current Linux and Windows results. Run sh scripts/check.sh and verify that incomplete service changes fail the diff check. No app deployment or repository protection changes. Review skill accuracy manually before merge.
 
-Android import #3 registers the app alongside these validators. Use #15 for board workflow checks and the linked import PR for CI results. Template revision is pinned in project.json.
+Local validation for #18 passed all 56 tests, including missing handoff, mixed-service and documentation-only coverage. The staged diff passed the service update check.

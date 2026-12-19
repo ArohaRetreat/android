@@ -44,6 +44,8 @@ Update this file and its continuation with each tooling or general maintenance c
 
 ## Protected main
 
-The [Android main checks ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires GitHub Actions results for skills, package, lint, the four Linux and Windows Python jobs, and foundation. Keep the PR current with main and resolve review conversations. No bypass actors or minimum approval count are configured. Verify the live contexts with `gh api repos/ArohaRetreat/android/rules/branches/main` before changing job names.
+The [Android main checks ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires GitHub Actions results for android-build, skills, package, lint, the four Linux and Windows Python jobs, and foundation. Keep the PR current with main and resolve review conversations. No bypass actors or minimum approval count are configured. Verify the live contexts with `gh api repos/ArohaRetreat/android/rules/branches/main` before changing job names.
 
 The skills job reads the checker from the base commit. Keep the candidate checker in the platform suite too. Review skill content manually. The package job validates local documentation on every PR. Publication additionally requires enabled Pages and verified repository ownership. Milestone and deployment workflows are separate from PR validation.
+
+Keep android-build unconditional on PRs, including dependency and documentation changes. Verify the GitHub Actions source and all nine required contexts after any ruleset edit. Keep the build read-only and free of release credentials. See the [Android build guide](../../docs/android.md) for prerequisites and runner budget.

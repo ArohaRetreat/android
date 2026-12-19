@@ -1,0 +1,35 @@
+name: Android compilation
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: android-compile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17.0.18+8'
+      - name: Install pinned Android packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Compile both debug apps and the native smoke test APK
+        run: |
+          ./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest
+          for variant in emulator/debug production/debug androidTest/emulator/debug; do
+            files=(app/build/outputs/apk/"$variant"/*.apk)
+            test -s "${files[0]}"
+            echo "Verified $variant APK"
+          done

@@ -144,7 +144,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "71b38001fe32c07e8159ed8affd9c9d5ede24c78"
+      "lastReviewedRevision": "d719c026eebfb5436f97526ee82ccf61d6a6b1ef"
     },
     {
       "id": "android",
@@ -165,10 +165,10 @@
         "docs/android.md"
       ],
       "testCommands": [
-        "./gradlew :app:assembleEmulatorDebug :app:assembleEmulatorDebugAndroidTest"
+        "./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "0aeac02ff9131f99fab39c63d6a707492f05548e"
+      "lastReviewedRevision": "d719c026eebfb5436f97526ee82ccf61d6a6b1ef"
     }
   ]
 }

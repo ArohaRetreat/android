@@ -4,4 +4,10 @@ Reviewed [0aeac02](https://github.com/ArohaRetreat/android/commit/0aeac02ff9131f
 
 The import matched 93 saved build inputs. Production debug, emulator debug and instrumentation APKs compiled locally. No runtime code changed in this maintenance update. No new device run or Play rollout.
 
-Chat still matches local phrases. Resolve [provider approval](https://github.com/ArohaRetreat/android/issues/5) before integration. Open checks include frame timing (#11), shared booking flows (#12), telemetry (#13), Play eligibility (#14) and hosted Android compilation (#17).
+Chat still matches local phrases. Resolve [provider approval](https://github.com/ArohaRetreat/android/issues/5) before integration. Open checks include frame timing (#11), shared booking flows (#12), telemetry (#13) and Play eligibility (#14).
+
+## Android CI
+
+[Issue #17](https://github.com/ArohaRetreat/android/issues/17) adds a required android-build job to the eight existing checks at d719c02. Verify failed and passing candidates in the linked PR. No release or device execution is part of this change.
+
+[PR #22](https://github.com/ArohaRetreat/android/pull/22) was BLOCKED with all eight prior required checks passing when [the Android run](https://github.com/ArohaRetreat/android/actions/runs/50439999907) rejected a deliberately invalid Java file. The fixture was removed for the final candidate. All three APKs built locally without upload signing credentials and all 56 foundation tests passed. Use the final PR head checks for hosted build evidence.

@@ -20,3 +20,7 @@ Use the [Android handoff](continuation.md) for current scope. Update this guide 
 - For a new chat action, inspect ArohaChat, the role gate in MainActivity and the request in NativeSession. Exercise denied host access and repeated confirmation. Local phrase matching remains the shipped source behavior until the [AI epic](https://github.com/ArohaRetreat/android/issues/4) gates pass.
 - For theme or motion changes test splash, guest and host screens and the chat dock. Run the appearance, setAccent and verifyAccent suites across a restart. Check launcher icons separately from the accent.
 - For booking changes verify BookingUpdates and both sides of the reservation using fictional accounts. Keep device evidence, personal information and credentials out of the public repository and issue tracker.
+
+## Mandatory compilation
+
+Follow the [build guide](../../docs/android.md) for the android-build check. When changing flavors or Gradle versions, update the pinned CI dependencies and verify the emulator, production debug and emulator instrumentation APK paths. A successful compile provides no device execution evidence.

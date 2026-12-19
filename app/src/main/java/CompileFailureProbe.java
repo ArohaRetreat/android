@@ -1,0 +1,1 @@
+class CompileFailureProbe { int value = ; }

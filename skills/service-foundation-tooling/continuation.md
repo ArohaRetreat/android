@@ -11,3 +11,7 @@ Local validation for #18 passed all 56 tests, including missing handoff, mixed-s
 [Issue #20](https://github.com/ArohaRetreat/android/issues/20) follows merged PR #19 at 71b3800. GitHub accepted active ruleset 29961144 with eight GitHub Actions contexts and no bypass actors. The linked implementation PR adds the base-revision skills job and makes documentation validation unconditional on PRs. Pages remains disabled. Verify the live rules, blocked outdated PRs and successful candidate checks before handoff. Android build automation remains tracked separately in #17.
 
 Local checks passed all 56 tests and the service diff check. The existing dependency PR #1 showed failed required checks.
+
+## Android CI
+
+[Issue #17](https://github.com/ArohaRetreat/android/issues/17) adds a required android-build job to the eight existing checks at d719c02. Verify failed and passing candidates in the linked PR. No release or device execution is part of this change.

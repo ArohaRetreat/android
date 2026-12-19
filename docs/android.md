@@ -30,3 +30,15 @@ adb shell am instrument -w -e suite verifyAccent "$runner"
 ```
 
 Use a signed-out test emulator. The instrumentation suites use the local flavor. The production APK uses the original Firebase and website configuration and contains no test runner. The included scripts/backend.sh requires a separate website checkout.
+
+## Required Android build
+
+Every PR runs one standard GitHub-hosted Ubuntu 24.04 job with a 25-minute timeout. New commits cancel superseded runs. The public repository uses a standard runner without paid larger runners, artifact uploads or shared caches. Budget up to 25 runner minutes per attempt plus the separate foundation checks.
+
+Use Temurin 17.0.18+8, SDK platform android-37.0, Build Tools 36.0.0, NDK 28.2.13676358 and the checked-in Gradle 9.3.1 wrapper. From a clean checkout run
+
+```sh
+./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest
+```
+
+The android-build job requires all three APKs. It downloads build dependencies and uses ephemeral debug signing. It never starts the app, contacts the booking API, exports binaries or uses release credentials. Device tests and release signing remain separate.

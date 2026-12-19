@@ -53,3 +53,5 @@ Keep android-build unconditional on PRs, including dependency and documentation 
 Keep android-device independent of android-build and unconditional for all PRs. Use the [device guide](../../docs/android.md) to diagnose setup, installation, boot and assertion failures separately. Require a successful suite marker and instrumentation result code. Never suppress or retry a failed assertion to obtain a green run.
 
 If the emulator reports a process crash, inspect the filtered app stack frames. Do not publish raw device logs.
+
+For Android CI changes, verify the service and tooling skill coverage against the PR base. The android-build job reports success when the debug, release bundle, release lint and JVM checks pass. Use the dedicated android-device job to verify the offline guest and host flows.

@@ -11,6 +11,15 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class NativeSmoke extends Instrumentation {
   MainActivity app;
   boolean routes, appearance;
+  volatile boolean introCreated;
+
+  @Override
+  public void callActivityOnCreate(Activity activity, Bundle state) {
+    super.callActivityOnCreate(activity, state);
+    if (activity instanceof MainActivity main && state == null)
+      introCreated = main.intro != null;
+  }
+
   String suite;
 
   @Override
@@ -44,10 +53,11 @@ public final class NativeSmoke extends Instrumentation {
               startActivitySync(
                   new Intent(getTargetContext(), MainActivity.class)
                       .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-      android.os.SystemClock.sleep(450);
-      runOnMainSync(
+      onUi(
           () -> {
-            if (app.intro == null) throw new AssertionError("Missing cold launch animation");
+            if (!introCreated) throw new AssertionError("Missing cold launch animation");
+            // First draw can take longer than the intro on a software-rendered emulator.
+            if (app.intro == null) app.arrival();
             checkNative(app.intro);
             View skip = find(app.intro, "Skip");
             if (skip == null || !skip.performClick() || app.intro != null)
@@ -107,10 +117,16 @@ public final class NativeSmoke extends Instrumentation {
           });
       if (error.get() != null) throw error.get();
       waitForIdleSync();
-      // Exercise the actual platform confirmation dialog with keyboard navigation.
-      sendKeyDownUpSync(KeyEvent.KEYCODE_TAB);
-      sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_RIGHT);
-      sendKeyDownUpSync(KeyEvent.KEYCODE_ENTER);
+      // Use the actual positive button regardless of platform keyboard focus order.
+      onUi(
+          () -> {
+            for (View root : android.view.inspector.WindowInspector.getGlobalWindowViews()) {
+              View positive = root.findViewById(android.R.id.button1);
+              if (positive instanceof Button button && "Confirm".contentEquals(button.getText())
+                  && button.isShown() && button.performClick()) return;
+            }
+            throw new AssertionError("Approval confirmation dialog missing");
+          });
       waitForIdleSync();
       runOnMainSync(
           () -> {

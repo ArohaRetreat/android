@@ -17,3 +17,15 @@ Local checks passed all 56 tests and the service diff check. The existing depend
 [Issue #17](https://github.com/ArohaRetreat/android/issues/17) adds a required android-build job to the eight existing checks at d719c02. Verify failed and passing candidates in the linked PR. No release or device execution is part of this change.
 
 [PR #22](https://github.com/ArohaRetreat/android/pull/22) was BLOCKED with all eight prior required checks passing when [the Android run](https://github.com/ArohaRetreat/android/actions/runs/50439999907) rejected a deliberately invalid Java file. The fixture was removed for the final candidate. All three APKs built locally without upload signing credentials and all 56 foundation tests passed. Use the final PR head checks for hosted build evidence.
+
+## Guest and host automation
+
+[Issue #23](https://github.com/ArohaRetreat/android/issues/23) adds android-device alongside the nine existing checks at 19a7bdc. The new runner installs only local test APKs, resets fictional sessions and checks booking, chat, routes and persistence. Verify the linked PR for hosted results. Live backend verification remains #12.
+
+The active ruleset 29961144 was read back with ten required Actions contexts and no bypass actors. The initial workflow lint identified an unused boot-loop variable, fixed on the final candidate. All 58 local tests passed, including incomplete, crashed and incorrect instrumentation output cases.
+
+Hosted setup needs the SDK platform-tools directory explicitly on PATH. Check adb discovery before diagnosing emulator or test failures.
+
+Use the same ANDROID_AVD_HOME and absolute device path for the SDK manager and emulator. The hosted tools disagreed about the default location.
+
+Run 50442008298 verified that the mandatory device failure blocked merge with the other nine checks successful.

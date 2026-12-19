@@ -7,7 +7,7 @@ import sys
 
 ANDROID_FILES = {
     'build.gradle', 'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat',
-    'docs/android.md', 'scripts/backend.sh', 'scripts/bundle-release.sh',
+    'scripts/device_smoke.py', 'docs/android.md', 'scripts/backend.sh', 'scripts/bundle-release.sh',
     'scripts/install-local.sh', 'scripts/verify-native-apk.py', 'scripts/verify-play-bundle.py',
 }
 

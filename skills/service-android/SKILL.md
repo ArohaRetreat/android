@@ -24,3 +24,9 @@ Use the [Android handoff](continuation.md) for current scope. Update this guide 
 ## Mandatory compilation
 
 Follow the [build guide](../../docs/android.md) for the android-build check. When changing flavors or Gradle versions, update the pinned CI dependencies and verify the emulator, production debug and emulator instrumentation APK paths. A successful compile provides no device execution evidence.
+
+## Emulator acceptance
+
+Run [the five NativeSmoke suites](../../docs/android.md) on a disposable emulator. Keep guest request, host confirmation, guest status and cross-role isolation assertions intact. Update scripts/device_smoke.py and its tests when changing success messages. Keep the local-only guard and fictional data. Device CI does not verify the live backend, physical motion or production monitoring.
+
+Assert splash creation independently of first-draw timing and use the visible Confirm button for host approval. Keep the confirmation and guest booking reference assertions in the same run.

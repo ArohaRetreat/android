@@ -144,7 +144,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "d719c026eebfb5436f97526ee82ccf61d6a6b1ef"
+      "lastReviewedRevision": "19a7bdc2e6fe0d35e95e38cc25942225da34435d"
     },
     {
       "id": "android",
@@ -154,7 +154,8 @@
       ],
       "entrypoints": [
         "app/src/main/java/com/aroharetreat/app/MainActivity.java",
-        "app/src/main/java/com/aroharetreat/app/LauncherActivity.java"
+        "app/src/main/java/com/aroharetreat/app/LauncherActivity.java",
+        "app/src/androidTest/java/com/aroharetreat/app/NativeSmoke.java"
       ],
       "owner": "ArohaRetreat",
       "status": "active",
@@ -165,10 +166,11 @@
         "docs/android.md"
       ],
       "testCommands": [
-        "./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest"
+        "./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest",
+        "python3 scripts/device_smoke.py"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "d719c026eebfb5436f97526ee82ccf61d6a6b1ef"
+      "lastReviewedRevision": "19a7bdc2e6fe0d35e95e38cc25942225da34435d"
     }
   ]
 }

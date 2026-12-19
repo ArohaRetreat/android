@@ -33,3 +33,55 @@ jobs:
             test -s "${files[0]}"
             echo "Verified $variant APK"
           done
+
+  android-device:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ANDROID_SERIAL: emulator-5554
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17.0.18+8'
+      - name: Install SDK and Android 15 virtual device
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358' \
+            'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+      - name: Compile local app and instrumentation
+        run: ./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleEmulatorDebugAndroidTest
+      - name: Run guest and host suites on a disposable emulator
+        timeout-minutes: 15
+        run: |
+          sudo chown "$(id -u)" /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            -n aroha -p "$ANDROID_AVD_HOME/aroha.avd" -k 'system-images;android-35;google_apis;x86_64' --device pixel_5
+          test -s "$ANDROID_AVD_HOME/aroha.avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/aroha.avd" > "$ANDROID_AVD_HOME/aroha.ini"
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -avd aroha -port 5554 -accel on \
+            -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect \
+            -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for _ in {1..120}; do
+            if ! kill -0 "$pid"; then tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; fi
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed)" = 1
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          if ! python3 scripts/device_smoke.py; then
+            adb logcat -b crash -d | grep -E 'FATAL EXCEPTION|at com\.aroharetreat\.app\.|Caused by:' | tail -25 || true
+            exit 1
+          fi

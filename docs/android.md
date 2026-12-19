@@ -42,3 +42,11 @@ Use Temurin 17.0.18+8, SDK platform android-37.0, Build Tools 36.0.0, NDK 28.2.1
 ```
 
 The android-build job requires all three APKs. It downloads build dependencies and uses ephemeral debug signing. It never starts the app, contacts the booking API, exports binaries or uses release credentials. Device tests and release signing remain separate.
+
+## Required guest and host device tests
+
+Every PR runs android-device on an independent Ubuntu runner with KVM and a disposable Android 15 Pixel 5 emulator. Allow up to 30 additional standard Linux runner minutes. CI compiles the local app and instrumentation without signing secrets. It disables network connectivity inside the emulator before launching the app. No APK, screenshot or device log is uploaded.
+
+To reproduce, build the local and test APKs above, start a dedicated disposable emulator and run `ANDROID_SERIAL=emulator-5554 python3 scripts/device_smoke.py` with its actual serial. **This replaces the local test apps and clears com.aroharetreat.app.local data.** Never target a personal device.
+
+The booking suite follows a demo guest request through host approval and guest confirmation, ID selection, calendar, inventory and session reset. The appearance suite checks chat cancellation, approval, role isolation, sign-out and themes. The routes suite covers 24 screens. Two further runs check accent persistence across process death. These tests exercise fictional records, not production accounts. Frame numbers from shared runners are diagnostic only.

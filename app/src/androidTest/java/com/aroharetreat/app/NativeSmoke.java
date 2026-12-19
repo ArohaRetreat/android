@@ -118,7 +118,7 @@ public final class NativeSmoke extends Instrumentation {
               require("Confirmed");
               click("View as guest");
               click("Bookings");
-              require("Confirmed   ·   DEMO-103");
+              require("Confirmed   ·   NEGATIVE-PROBE");
               click("Credits");
               require("Loyalty wallet");
               click("Profile");

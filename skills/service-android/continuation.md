@@ -11,3 +11,7 @@ Chat still matches local phrases. Resolve [provider approval](https://github.com
 [Issue #17](https://github.com/ArohaRetreat/android/issues/17) adds a required android-build job to the eight existing checks at d719c02. Verify failed and passing candidates in the linked PR. No release or device execution is part of this change.
 
 [PR #22](https://github.com/ArohaRetreat/android/pull/22) was BLOCKED with all eight prior required checks passing when [the Android run](https://github.com/ArohaRetreat/android/actions/runs/50439999907) rejected a deliberately invalid Java file. The fixture was removed for the final candidate. All three APKs built locally without upload signing credentials and all 56 foundation tests passed. Use the final PR head checks for hosted build evidence.
+
+## Guest and host automation
+
+[Issue #23](https://github.com/ArohaRetreat/android/issues/23) adds android-device alongside the nine existing checks at 19a7bdc. The new runner installs only local test APKs, resets fictional sessions and checks booking, chat, routes and persistence. Verify the linked PR for hosted results. Live backend verification remains #12.

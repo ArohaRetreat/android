@@ -10,7 +10,7 @@ concurrency:
   group: android-compile-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  android-build:
+  android-debug:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -33,6 +33,52 @@ jobs:
             test -s "${files[0]}"
             echo "Verified $variant APK"
           done
+
+  android-release-check:
+    name: android-${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: release-bundle
+            task: bundleProductionRelease
+          - check: release-lint
+            task: lintProductionRelease
+          - check: jvm-tests
+            task: testEmulatorDebugUnitTest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17.0.18+8'
+      - name: Install pinned Android packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-37.0' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+      - name: Run and verify the selected Android check
+        env:
+          CHECK: ${{ matrix.check }}
+          TASK: ${{ matrix.task }}
+        run: |
+          ./gradlew --no-daemon ":app:$TASK"
+          python3 scripts/check_android_release.py "$CHECK"
+
+  android-build:
+    if: always()
+    needs: [android-debug, android-release-check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require debug and release checks
+        env:
+          DEBUG_RESULT: ${{ needs.android-debug.result }}
+          RELEASE_RESULT: ${{ needs.android-release-check.result }}
+        run: test "$DEBUG_RESULT" = success && test "$RELEASE_RESULT" = success
 
   android-device:
     runs-on: ubuntu-24.04

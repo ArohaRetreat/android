@@ -47,6 +47,8 @@ configurations.configureEach {
     exclude group: 'androidx.webkit', module: 'webkit'
 }
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
     implementation 'androidx.activity:activity:1.12.3'
     implementation 'androidx.credentials:credentials:1.6.0'
     implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'

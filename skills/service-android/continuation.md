@@ -19,3 +19,5 @@ Chat still matches local phrases. Resolve [provider approval](https://github.com
 All five suites passed locally on a disposable API 37 emulator, including the 24-route assertion and the force-stop persistence check. The hosted workflow targets API 35. Use the final checks on [PR #24](https://github.com/ArohaRetreat/android/pull/24) for hosted results.
 
 [Device run](https://github.com/ArohaRetreat/android/actions/runs/50442008298) reported a process crash and GitHub blocked the PR with all nine other checks green. The crash did not prove the temporary wrong confirmation assertion was reached. The corrected suite observes intro creation during activity startup and presses the real positive dialog button directly.
+
+The App Launchpad rollout adds JVM room-choice tests, release lint and unsigned production bundle verification under the existing required android-build context. Existing offline android-device coverage remains the guest and host flow check.

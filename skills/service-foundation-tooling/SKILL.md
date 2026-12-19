@@ -41,3 +41,9 @@ Owner: theharithsa. Scope: Python standard-library repository tooling; no applic
 ## Service update check
 
 Update this file and its continuation with each tooling or general maintenance change. Run `python3 scripts/check_skill_updates.py origin/main` locally after staging files. The Foundation workflow uses full history and checks the PR from its merge base or the before/after range on main. Fix failures by updating the listed service files with current guidance and evidence. Extend routing and tests when adding another service. File presence cannot establish accuracy.
+
+## Protected main
+
+The [Android main checks ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires GitHub Actions results for skills, package, lint, the four Linux and Windows Python jobs, and foundation. Keep the PR current with main and resolve review conversations. No bypass actors or minimum approval count are configured. Verify the live contexts with `gh api repos/ArohaRetreat/android/rules/branches/main` before changing job names.
+
+The skills job reads the checker from the base commit. Keep the candidate checker in the platform suite too. Review skill content manually. The package job validates local documentation on every PR. Publication additionally requires enabled Pages and verified repository ownership. Milestone and deployment workflows are separate from PR validation.

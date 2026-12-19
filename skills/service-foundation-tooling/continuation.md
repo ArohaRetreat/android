@@ -27,3 +27,5 @@ The active ruleset 29961144 was read back with ten required Actions contexts and
 Hosted setup needs the SDK platform-tools directory explicitly on PATH. Check adb discovery before diagnosing emulator or test failures.
 
 Use the same ANDROID_AVD_HOME and absolute device path for the SDK manager and emulator. The hosted tools disagreed about the default location.
+
+Run 50442008298 verified that the mandatory device failure blocked merge with the other nine checks successful.

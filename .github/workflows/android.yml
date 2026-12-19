@@ -81,4 +81,7 @@ jobs:
           adb shell wm dismiss-keyguard
           adb shell cmd connectivity airplane-mode enable
           adb shell svc wifi disable
-          python3 scripts/device_smoke.py
+          if ! python3 scripts/device_smoke.py; then
+            adb logcat -b crash -d | grep -E 'FATAL EXCEPTION|at com\.aroharetreat\.app\.|Caused by:' | tail -25 || true
+            exit 1
+          fi

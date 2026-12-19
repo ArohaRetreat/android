@@ -51,3 +51,5 @@ The skills job reads the checker from the base commit. Keep the candidate checke
 Keep android-build unconditional on PRs, including dependency and documentation changes. Verify the GitHub Actions source and all ten required contexts after any ruleset edit. Keep the build read-only and free of release credentials. See the [Android build guide](../../docs/android.md) for prerequisites and runner budget.
 
 Keep android-device independent of android-build and unconditional for all PRs. Use the [device guide](../../docs/android.md) to diagnose setup, installation, boot and assertion failures separately. Require a successful suite marker and instrumentation result code. Never suppress or retry a failed assertion to obtain a green run.
+
+If the emulator reports a process crash, inspect the filtered app stack frames. Do not publish raw device logs.

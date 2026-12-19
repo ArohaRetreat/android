@@ -60,13 +60,14 @@ jobs:
           sudo chown "$(id -u)" /dev/kvm
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             -n aroha -k 'system-images;android-35;google_apis;x86_64' --device pixel_5
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb start-server
           "$ANDROID_HOME/emulator/emulator" -avd aroha -port 5554 -accel on \
             -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect \
             -cores 2 -memory 3072 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for attempt in {1..120}; do
+          for _ in {1..120}; do
             if ! kill -0 "$pid"; then tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; fi
             if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null || true)" == 1 ]]; then break; fi
             sleep 2

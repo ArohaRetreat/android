@@ -21,3 +21,7 @@ Local checks passed all 56 tests and the service diff check. The existing depend
 ## Guest and host automation
 
 [Issue #23](https://github.com/ArohaRetreat/android/issues/23) adds android-device alongside the nine existing checks at 19a7bdc. The new runner installs only local test APKs, resets fictional sessions and checks booking, chat, routes and persistence. Verify the linked PR for hosted results. Live backend verification remains #12.
+
+The active ruleset 29961144 was read back with ten required Actions contexts and no bypass actors. The initial workflow lint identified an unused boot-loop variable, fixed on the final candidate. All 58 local tests passed, including incomplete, crashed and incorrect instrumentation output cases.
+
+Hosted setup needs the SDK platform-tools directory explicitly on PATH. Check adb discovery before diagnosing emulator or test failures.

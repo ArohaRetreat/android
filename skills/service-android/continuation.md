@@ -15,3 +15,5 @@ Chat still matches local phrases. Resolve [provider approval](https://github.com
 ## Guest and host automation
 
 [Issue #23](https://github.com/ArohaRetreat/android/issues/23) adds android-device alongside the nine existing checks at 19a7bdc. The new runner installs only local test APKs, resets fictional sessions and checks booking, chat, routes and persistence. Verify the linked PR for hosted results. Live backend verification remains #12.
+
+All five suites passed locally on a disposable API 37 emulator, including the 24-route assertion and the force-stop persistence check. The hosted workflow targets API 35. Use the final checks on [PR #24](https://github.com/ArohaRetreat/android/pull/24) for hosted results.

@@ -2,12 +2,8 @@ name: Publish product site
 
 on:
   pull_request:
-    paths:
-      - 'site/**'
-      - 'docs/public-guides.json'
-      - 'scripts/build_public_docs.py'
-      - '.github/workflows/product-pages.yml'
   push:
+    branches: [main]
     paths:
       - 'site/**'
       - 'docs/public-guides.json'
@@ -32,8 +28,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build and validate curated public documentation
-        run: python3 scripts/build_public_docs.py --output dist/public-docs --publish-for "$GITHUB_REPOSITORY"
+        run: python3 scripts/build_public_docs.py --output dist/public-docs
+      - name: Verify ownership before packaging for publication
+        if: github.event_name != 'pull_request' && github.event.repository.has_pages
+        run: python3 scripts/build_public_docs.py --publish-for "$GITHUB_REPOSITORY"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.event_name != 'pull_request' && github.event.repository.has_pages
         with:
           path: dist/public-docs
 

@@ -144,7 +144,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "0aeac02ff9131f99fab39c63d6a707492f05548e"
+      "lastReviewedRevision": "71b38001fe32c07e8159ed8affd9c9d5ede24c78"
     },
     {
       "id": "android",

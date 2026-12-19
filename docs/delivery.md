@@ -13,4 +13,4 @@ Use [Aroha Retreat](https://github.com/orgs/ArohaRetreat/projects/1) with the An
 
 Choose a native type, acceptance checks, outcome milestone and iteration. Record dependencies and keep cross-sprint parents unscheduled. Branch from main using the issue number. Link the PR, test both roles and update the service continuation. Close only accepted scope. Main receives reviewed code. Store distribution requires separate authorization.
 
-[Setup #15](https://github.com/ArohaRetreat/android/issues/15) tracks automation verification. No active branch rules were returned after publication. Verify required checks manually before merging.
+[Setup #15](https://github.com/ArohaRetreat/android/issues/15) tracks automation verification. The [active main ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires an up-to-date PR, resolved review conversations and eight passing checks. See the [service guide](../skills/service-foundation-tooling/SKILL.md).

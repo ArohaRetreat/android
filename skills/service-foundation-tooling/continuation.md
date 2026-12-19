@@ -5,3 +5,9 @@
 [Issue #18](https://github.com/ArohaRetreat/android/issues/18) adds per-change service documentation checks to the existing Foundation workflow. Review the linked PR for current Linux and Windows results. Run sh scripts/check.sh and verify that incomplete service changes fail the diff check. No app deployment or repository protection changes. Review skill accuracy manually before merge.
 
 Local validation for #18 passed all 56 tests, including missing handoff, mixed-service and documentation-only coverage. The staged diff passed the service update check.
+
+## Main protection
+
+[Issue #20](https://github.com/ArohaRetreat/android/issues/20) follows merged PR #19 at 71b3800. GitHub accepted active ruleset 29961144 with eight GitHub Actions contexts and no bypass actors. The linked implementation PR adds the base-revision skills job and makes documentation validation unconditional on PRs. Pages remains disabled. Verify the live rules, blocked outdated PRs and successful candidate checks before handoff. Android build automation remains tracked separately in #17.
+
+Local checks passed all 56 tests and the service diff check. The existing dependency PR #1 showed failed required checks.

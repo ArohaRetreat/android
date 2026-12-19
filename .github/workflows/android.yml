@@ -58,8 +58,12 @@ jobs:
         timeout-minutes: 15
         run: |
           sudo chown "$(id -u)" /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            -n aroha -k 'system-images;android-35;google_apis;x86_64' --device pixel_5
+            -n aroha -p "$ANDROID_AVD_HOME/aroha.avd" -k 'system-images;android-35;google_apis;x86_64' --device pixel_5
+          test -s "$ANDROID_AVD_HOME/aroha.avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/aroha.avd" > "$ANDROID_AVD_HOME/aroha.ini"
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb start-server
           "$ANDROID_HOME/emulator/emulator" -avd aroha -port 5554 -accel on \

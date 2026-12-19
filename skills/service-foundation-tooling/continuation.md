@@ -25,3 +25,5 @@ Local checks passed all 56 tests and the service diff check. The existing depend
 The active ruleset 29961144 was read back with ten required Actions contexts and no bypass actors. The initial workflow lint identified an unused boot-loop variable, fixed on the final candidate. All 58 local tests passed, including incomplete, crashed and incorrect instrumentation output cases.
 
 Hosted setup needs the SDK platform-tools directory explicitly on PATH. Check adb discovery before diagnosing emulator or test failures.
+
+Use the same ANDROID_AVD_HOME and absolute device path for the SDK manager and emulator. The hosted tools disagreed about the default location.

@@ -41,7 +41,7 @@ Use Temurin 17.0.18+8, SDK platform android-37.0, Build Tools 36.0.0, NDK 28.2.1
 ./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest
 ```
 
-The android-build job requires all three APKs. It downloads build dependencies and uses ephemeral debug signing. It never starts the app, contacts the booking API, exports binaries or uses release credentials. Device tests and release signing remain separate.
+The required android-build status combines verification of all three APKs, the unsigned minified production AAB and its R8 mapping, production release lint, and nonempty JVM tests. CI uses ephemeral debug signing and logs check evidence without exporting binaries. The separate required android-device check runs the offline guest and host flows.
 
 ## Required guest and host device tests
 

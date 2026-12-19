@@ -29,3 +29,5 @@ Hosted setup needs the SDK platform-tools directory explicitly on PATH. Check ad
 Use the same ANDROID_AVD_HOME and absolute device path for the SDK manager and emulator. The hosted tools disagreed about the default location.
 
 Run 50442008298 verified that the mandatory device failure blocked merge with the other nine checks successful.
+
+The App Launchpad Android rollout adds artifact and report validation in scripts/check_android_release.py. The tooling gate checks the associated changes against the PR base. Verify the debug and release aggregate, device gate, and test provenance on the resulting commit.

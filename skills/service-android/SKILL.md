@@ -30,3 +30,5 @@ Follow the [build guide](../../docs/android.md) for the android-build check. Whe
 Run [the five NativeSmoke suites](../../docs/android.md) on a disposable emulator. Keep guest request, host confirmation, guest status and cross-role isolation assertions intact. Update scripts/device_smoke.py and its tests when changing success messages. Keep the local-only guard and fictional data. Device CI does not verify the live backend, physical motion or production monitoring.
 
 Assert splash creation independently of first-draw timing and use the visible Confirm button for host approval. Keep the confirmation and guest booking reference assertions in the same run.
+
+The required android-build context combines both debug APKs, the instrumentation APK, release lint, JVM tests and the unsigned minified production bundle with its R8 mapping. The required android-device context covers the isolated guest and host journeys. Verify both contexts on the tested commit before reporting PR readiness.

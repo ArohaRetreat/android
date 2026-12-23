@@ -7,10 +7,10 @@ android {
         applicationId 'com.aroharetreat.app'
         minSdk 29
         targetSdk 37
-        versionCode 10
+        versionCode 11
         testInstrumentationRunner 'com.aroharetreat.app.NativeSmoke'
         buildConfigField 'String', 'ANDROID_APP_ID', '"' + providers.gradleProperty('arohaAndroidAppId').getOrElse('') + '"'
-        versionName "0.1.9"
+        versionName "0.1.10"
         buildConfigField 'String', 'WEB_CLIENT', '"' + providers.gradleProperty('arohaWebClient').getOrElse('187330046708-nftibt0je9g99sdesab690o231kc4viu.apps.googleusercontent.com') + '"'
     }
     if (System.getenv('AROHA_UPLOAD_STORE') && System.getenv('AROHA_UPLOAD_PASSWORD')) {

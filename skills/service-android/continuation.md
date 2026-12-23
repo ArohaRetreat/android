@@ -21,3 +21,9 @@ All five suites passed locally on a disposable API 37 emulator, including the 24
 [Device run](https://github.com/ArohaRetreat/android/actions/runs/50442008298) reported a process crash and GitHub blocked the PR with all nine other checks green. The crash did not prove the temporary wrong confirmation assertion was reached. The corrected suite observes intro creation during activity startup and presses the real positive dialog button directly.
 
 The App Launchpad rollout adds JVM room-choice tests, release lint and unsigned production bundle verification under the existing required android-build context. Existing offline android-device coverage remains the guest and host flow check.
+
+## Website integration and mode switching
+
+[Issue #12](https://github.com/ArohaRetreat/android/issues/12) and [#26](https://github.com/ArohaRetreat/android/issues/26) follow Android 30d569a and website 953ea57. The 0.1.10 candidate uses explicit Agent and Normal controls, draft restoration and context-sensitive commands. Provider choice stays open in #5. The new android-backend matrix entry runs the website API in isolated Firebase services. Local API 37 tests verified both roles, booking notifications, approval, decline, access denials, image removal and sign-out. All five offline suites passed. Check the linked PR for final hosted CI. Separate authenticated testing on a deployed site and Play distribution remain unverified.
+
+[Initial backend run](https://github.com/ArohaRetreat/android/actions/runs/51417369875/job/158876790290) passed. Offline mode switching exposed a timing-sensitive assertion. NativeSmoke now waits for actual overlay dismissal before verifying route and draft.

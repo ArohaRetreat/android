@@ -44,14 +44,18 @@ Update this file and its continuation with each tooling or general maintenance c
 
 ## Protected main
 
-The [Android main checks ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires GitHub Actions results for android-build, android-device, skills, package, lint, the four Linux and Windows Python jobs, and foundation. Keep the PR current with main and resolve review conversations. No bypass actors or minimum approval count are configured. Verify the live contexts with `gh api repos/ArohaRetreat/android/rules/branches/main` before changing job names.
+The [Android main checks ruleset](https://github.com/ArohaRetreat/android/rules/29961144) requires GitHub Actions results for android-build, android-debug, android-release-bundle, android-release-lint, android-jvm-tests, android-device, android-backend, skills, package, lint, the four Linux and Windows Python jobs, and foundation. Keep the PR current with main and resolve review conversations. No bypass actors or minimum approval count are configured. Verify the live contexts with `gh api repos/ArohaRetreat/android/rules/branches/main` before changing job names.
 
 The skills job reads the checker from the base commit. Keep the candidate checker in the platform suite too. Review skill content manually. The package job validates local documentation on every PR. Publication additionally requires enabled Pages and verified repository ownership. Milestone and deployment workflows are separate from PR validation.
 
-Keep android-build unconditional on PRs, including dependency and documentation changes. Verify the GitHub Actions source and all ten required contexts after any ruleset edit. Keep the build read-only and free of release credentials. See the [Android build guide](../../docs/android.md) for prerequisites and runner budget.
+Keep android-build unconditional on PRs, including dependency and documentation changes. Verify the GitHub Actions source and all 15 required contexts after any ruleset edit. Keep the build read-only and free of release credentials. See the [Android build guide](../../docs/android.md) for prerequisites and runner budget.
 
 Keep android-device independent of android-build and unconditional for all PRs. Use the [device guide](../../docs/android.md) to diagnose setup, installation, boot and assertion failures separately. Require a successful suite marker and instrumentation result code. Never suppress or retry a failed assertion to obtain a green run.
 
 If the emulator reports a process crash, inspect the filtered app stack frames. Do not publish raw device logs.
 
 For Android CI changes, verify the service and tooling skill coverage against the PR base. The android-build job reports success when the debug, release bundle, release lint and JVM checks pass. Use the dedicated android-device job to verify the offline guest and host flows.
+
+## Backend integration check
+
+Require android-backend on every PR with the GitHub Actions source. The device matrix must run both suites independently. Pin website code and review the diff when upgrading it. Keep Firebase services ephemeral with a demo project, loopback ports and no deployment credentials. Check the explicit success marker, SDK dependencies and process exit status. See the [runbook](../../docs/android.md).

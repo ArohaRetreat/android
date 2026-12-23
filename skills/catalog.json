@@ -144,7 +144,7 @@
         "sh scripts/check.sh"
       ],
       "continuation": "skills/service-foundation-tooling/continuation.md",
-      "lastReviewedRevision": "19a7bdc2e6fe0d35e95e38cc25942225da34435d"
+      "lastReviewedRevision": "30d569a4a392e33f844beccda87a1ed4c97bd4e4"
     },
     {
       "id": "android",
@@ -167,10 +167,11 @@
       ],
       "testCommands": [
         "./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleProductionDebug :app:assembleEmulatorDebugAndroidTest",
-        "python3 scripts/device_smoke.py"
+        "python3 scripts/device_smoke.py",
+        "bash scripts/backend.sh ../ArohaRetreat/Website --test"
       ],
       "continuation": "skills/service-android/continuation.md",
-      "lastReviewedRevision": "19a7bdc2e6fe0d35e95e38cc25942225da34435d"
+      "lastReviewedRevision": "30d569a4a392e33f844beccda87a1ed4c97bd4e4"
     }
   ]
 }

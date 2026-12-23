@@ -1,4 +1,4 @@
-# Aroha Retreat 0.1.9 (10)
+# Aroha Retreat 0.1.10 (11)
 
 This Android project was built from the local 0.1.8 source while the SUPERMAN checkout was offline. It includes the Gradle project, app code, artwork, tests and build scripts. It excludes the website, signing key and private Gradle settings. The separate HTML prototype uses fictional records and is never bundled in the APK.
 
@@ -8,7 +8,7 @@ Open Settings from the top bar. Under Appearance choose System, Light or Dark, t
 
 ## Chat
 
-Open Ask AI from the center of the dock. Try “Find a stay for two this weekend” or “Show my upcoming stays”. The host view supports pending requests, arrival summaries and links to inventory. Chat uses a local phrase matcher and the same reservation endpoints as the app. It does not send messages to an LLM. The Android app uses backend quotes and available room names. The HTML preview uses example prices.
+Open Agent from the center of the dock. Try “Find a stay for two this weekend” or “Show my upcoming stays”. The host view supports pending requests, arrival summaries and links to inventory. Chat uses a local phrase matcher and the same reservation endpoints as the app. It does not send messages to an LLM. The Android app uses backend quotes and available room names. The HTML preview uses example prices.
 
 Guest and host conversations are separate, held in memory and cleared on sign-out. Switching to the host workspace uses the existing access check. Writes require a button tap to submit the displayed request or confirm the host decision. ID uploads stay in Quick check-in. The demo uses fictional data and does not modify resort reservations.
 
@@ -50,3 +50,19 @@ Every PR runs android-device on an independent Ubuntu runner with KVM and a disp
 To reproduce, build the local and test APKs above, start a dedicated disposable emulator and run `ANDROID_SERIAL=emulator-5554 python3 scripts/device_smoke.py` with its actual serial. **This replaces the local test apps and clears com.aroharetreat.app.local data.** Never target a personal device.
 
 The booking suite follows a demo guest request through host approval and guest confirmation, ID selection, calendar, inventory and session reset. The appearance suite checks chat cancellation, approval, role isolation, sign-out and themes. The routes suite covers 24 screens. Two further runs check accent persistence across process death. These tests exercise fictional records, not production accounts. Frame numbers from shared runners are diagnostic only.
+
+## Agent and Normal
+
+Choose Agent in the dock. The first suggestion follows the current screen. Try “help” or “booking updates”. Use Normal or the system back gesture to resume the underlying page. Drafts stay separate by role and clear on logout. The agent uses on-device commands and fetches booking data through the same client as Normal mode.
+
+## Required website integration
+
+The android-backend check uses the [website Functions revision](https://github.com/ArohaRetreat/website/tree/953ea576efb54bcfca40f5881bf31cf4c62799d1) and its Firebase rules. It runs on every PR with a separate Android 15 emulator and up to 30 additional standard runner minutes. Only loopback authentication and API ports are forwarded. Firebase Auth, Functions, Firestore and Storage run in a temporary demo-aroha project, with mail and telemetry export disabled.
+
+Compile both emulator APKs first. Use a fresh disposable emulator with notifications supported, Node 22, Java 21 or newer, Firebase CLI 15.39.0, rsync and adb. Run the following from the Android checkout. The command replaces local test packages and clears local app data.
+
+```sh
+ANDROID_SERIAL=emulator-5554 bash scripts/backend.sh /path/to/website --test
+```
+
+The test signs in through the native local guest and host controls. Short-lived emulator tokens simulate two clients. It uses the native HTTP client to create two requests and decide them. Foreground refresh must deliver actual Android booking notifications and corresponding guest and host screens. It verifies access denials, synthetic image consent, post-confirmation preview, removal and sign-out. It exercises role-specific Agent queries. The command disposes of emulator records, removes adb forwards and clears local session data. It does not verify production sign-in, background scheduling or physical devices. Never supply production credentials to a PR.

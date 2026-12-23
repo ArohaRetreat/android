@@ -574,8 +574,8 @@ public final class MainActivity extends NativeViews {
             : new String[] {"explore", "trips", "assistant", "loyalty", "profile"};
     String[] labels =
         host
-            ? new String[] {"Today", "Bookings", "Ask AI", "Calendar", "Tools"}
-            : new String[] {"Explore", "Bookings", "Ask AI", "Credits", "Profile"};
+            ? new String[] {"Today", "Bookings", "Agent", "Calendar", "Tools"}
+            : new String[] {"Explore", "Bookings", "Agent", "Credits", "Profile"};
     int[] icons =
         host
             ? new int[] {

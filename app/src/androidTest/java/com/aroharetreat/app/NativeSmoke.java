@@ -64,6 +64,12 @@ public final class NativeSmoke extends Instrumentation {
               throw new AssertionError("Skip failed");
           });
       android.os.SystemClock.sleep(220);
+      if ("backend".equals(suite)) {
+        new BackendFlow(this).run();
+        result.putString("stream", "Backend guest and host passed");
+        finish(Activity.RESULT_OK, result);
+        return;
+      }
       if ("setAccent".equals(suite) || "verifyAccent".equals(suite)) {
         boolean reading = "verifyAccent".equals(suite);
         onUi(
@@ -185,7 +191,20 @@ public final class NativeSmoke extends Instrumentation {
   void appearanceSuite() throws Throwable {
     if (app.auth.getCurrentUser() != null) throw new AssertionError("Sign out first");
     onUi(() -> click("Try guest demo"));
-    onUi(() -> click("Ask AI"));
+    onUi(() -> click("Agent"));
+    onUi(() -> {
+      app.chat.field.setText("Weekend draft");
+      click("Normal");
+    });
+    onUi(() -> {
+      if (app.chat.open() || !"explore".equals(app.route)) throw new AssertionError("Lost guest page");
+      click("Agent");
+    });
+    onUi(() -> {
+      if (!"Weekend draft".equals(app.val(app.chat.field))) throw new AssertionError("Lost draft");
+      app.chat.field.setText("");
+      app.chat.ask("help");
+    });
     onUi(() -> click("Find a stay"));
     onUi(() -> click("Cottage"));
     onUi(() -> click("Send booking request"));
@@ -196,7 +215,7 @@ public final class NativeSmoke extends Instrumentation {
           app.back();
         });
     onUi(() -> click("View as host"));
-    onUi(() -> click("Ask AI"));
+    onUi(() -> click("Agent"));
     onUi(
         () -> {
           if (app.chat.field.length() > 0) throw new AssertionError("Guest draft in host");
@@ -220,7 +239,7 @@ public final class NativeSmoke extends Instrumentation {
           app.back();
         });
     onUi(() -> click("View as guest"));
-    onUi(() -> click("Ask AI"));
+    onUi(() -> click("Agent"));
     onUi(
         () -> {
           if (!app.val(app.chat.field).equals("Private guest draft"))
@@ -246,7 +265,7 @@ public final class NativeSmoke extends Instrumentation {
             });
       onUi(() -> click("Grove"));
     }
-    onUi(() -> click("Ask AI"));
+    onUi(() -> click("Agent"));
     onUi(() -> app.back());
     onUi(
         () -> {

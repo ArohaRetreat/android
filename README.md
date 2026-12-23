@@ -1,10 +1,10 @@
 # Aroha Retreat for Android
 
-**0.1.9 · build 10**  |  Java 17 · Android 10+ · com.aroharetreat.app
+**0.1.10 · build 11**  |  Java 17 · Android 10+ · com.aroharetreat.app
 
 Guests can request a stay, track reservations and prepare documents for check-in. Hosts review requests and manage arrivals. Both workspaces share the website API and native Android views.
 
-**Ask AI currently matches phrases locally.** It can open flows and request quotes. The [AI concierge epic](https://github.com/ArohaRetreat/android/issues/4) tracks the model integration, role controls and confirmation tests.
+**Agent mode matches phrases locally. Choose Normal to return to the same screen.** It can open flows and request quotes. The [AI concierge epic](https://github.com/ArohaRetreat/android/issues/4) tracks the model integration, role controls and confirmation tests.
 
 ## Run the demo
 

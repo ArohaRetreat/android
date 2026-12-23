@@ -81,10 +81,16 @@ jobs:
         run: test "$DEBUG_RESULT" = success && test "$RELEASE_RESULT" = success
 
   android-device:
+    name: ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [android-device, android-backend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       ANDROID_SERIAL: emulator-5554
+      SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -100,6 +106,23 @@ jobs:
             'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
       - name: Compile local app and instrumentation
         run: ./gradlew --no-daemon :app:assembleEmulatorDebug :app:assembleEmulatorDebugAndroidTest
+      - name: Check out the website API and Firebase rules
+        if: matrix.suite == 'android-backend'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ArohaRetreat/website
+          ref: 953ea576efb54bcfca40f5881bf31cf4c62799d1
+          path: backend-source
+          persist-credentials: false
+          sparse-checkout: functions
+      - if: matrix.suite == 'android-backend'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install isolated Firebase tooling
+        if: matrix.suite == 'android-backend'
+        run: npm install --prefix "$RUNNER_TEMP/firebase" --no-fund --no-audit firebase-tools@15.39.0
       - name: Run guest and host suites on a disposable emulator
         timeout-minutes: 15
         run: |
@@ -127,7 +150,16 @@ jobs:
           adb shell wm dismiss-keyguard
           adb shell cmd connectivity airplane-mode enable
           adb shell svc wifi disable
-          if ! python3 scripts/device_smoke.py; then
+          if [[ "$SUITE" == android-backend ]]; then
+            export JAVA_HOME="$JAVA_HOME_21_X64"
+            export PATH="$JAVA_HOME/bin:$RUNNER_TEMP/firebase/node_modules/.bin:$PATH"
+            log="$RUNNER_TEMP/firebase-test.log"
+            if ! bash scripts/backend.sh backend-source --test >"$log" 2>&1; then
+              grep -E 'Backend test failed|Missing local service|^Error:|^npm error code' "$log" | head -10 || true
+              exit 1
+            fi
+            grep -Fx 'PASS backend guest and host' "$log"
+          elif ! python3 scripts/device_smoke.py; then
             adb logcat -b crash -d | grep -E 'FATAL EXCEPTION|at com\.aroharetreat\.app\.|Caused by:' | tail -25 || true
             exit 1
           fi

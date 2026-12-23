@@ -32,3 +32,7 @@ Run [the five NativeSmoke suites](../../docs/android.md) on a disposable emulato
 Assert splash creation independently of first-draw timing and use the visible Confirm button for host approval. Keep the confirmation and guest booking reference assertions in the same run.
 
 The required android-build context combines both debug APKs, the instrumentation APK, release lint, JVM tests and the unsigned minified production bundle with its R8 mapping. The required android-device context covers the isolated guest and host journeys. Verify both contexts on the tested commit before reporting PR readiness.
+
+## Agent and backend acceptance
+
+Follow [the device and website guide](../../docs/android.md) after any role, alert, authentication or document change. Test Agent → Normal → Agent with an unsent draft. Preserve the underlying screen, separate role state and explicit confirmation. Use only synthetic data and the emulator flavor for BackendFlow. Test guest denial, host approval and decline, alert delivery and removal of test images. Report hosted-environment evidence separately.

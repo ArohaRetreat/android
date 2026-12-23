@@ -31,3 +31,7 @@ Use the same ANDROID_AVD_HOME and absolute device path for the SDK manager and e
 Run 50442008298 verified that the mandatory device failure blocked merge with the other nine checks successful.
 
 The App Launchpad Android rollout adds artifact and report validation in scripts/check_android_release.py. The tooling gate checks the associated changes against the PR base. Verify the debug and release aggregate, device gate, and test provenance on the resulting commit.
+
+## Website integration and mode switching
+
+[Issue #12](https://github.com/ArohaRetreat/android/issues/12) and [#26](https://github.com/ArohaRetreat/android/issues/26) follow Android 30d569a and website 953ea57. The 0.1.10 candidate uses explicit Agent and Normal controls, draft restoration and context-sensitive commands. Provider choice stays open in #5. The new android-backend matrix entry runs the website API in isolated Firebase services. Local API 37 tests verified both roles, booking notifications, approval, decline, access denials, image removal and sign-out. All five offline suites passed. Check the linked PR for final hosted CI. Separate authenticated testing on a deployed site and Play distribution remain unverified.

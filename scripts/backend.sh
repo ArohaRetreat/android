@@ -17,4 +17,10 @@ BILLING_ADDRESS=Synthetic lane
 BILLING_PAYMENT_INSTRUCTIONS=Test only
 ENV
 (cd functions && npm ci --no-audit --no-fund)
-firebase emulators:start --only auth,firestore,functions,storage --project demo-aroha
+args=(--only auth,firestore,functions,storage --project demo-aroha)
+if [[ "${2:-}" == "--test" ]]; then
+  export AROHA_TEST_ROOT="$root"
+  firebase emulators:exec "${args[@]}" 'python3 "$AROHA_TEST_ROOT/scripts/backend_smoke.py"'
+else
+  firebase emulators:start "${args[@]}"
+fi

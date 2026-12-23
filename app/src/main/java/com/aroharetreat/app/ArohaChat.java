@@ -37,6 +37,7 @@ final class ArohaChat {
   Session guest = new Session(), staff = new Session(), session;
   View controls;
   String[] examples;
+  int[] promptOrder;
 
   ArohaChat(MainActivity activity) {
     a = activity;
@@ -120,6 +121,15 @@ final class ArohaChat {
               "Show my upcoming stays",
               "How many credits do I have?"
             };
+    // Keep the next suggestion relevant to the screen underneath the conversation.
+    int first = switch (a.route) {
+      case "calendar", "trips", "alerts" -> 1;
+      case "tools", "rooms", "loyalty" -> 2;
+      default -> 0;
+    };
+    if (!a.host && a.route.equals("profile")) examples[0] = "Help me with quick check-in";
+    if (a.host && a.route.equals("alerts")) first = 0;
+    promptOrder = new int[] {first, (first + 1) % 3, (first + 2) % 3};
     a.monitoring.route("assistant", a.role(), a.demo != null);
     a.container.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
     layer = a.column();
@@ -128,13 +138,16 @@ final class ArohaChat {
     layer.setClickable(true);
     LinearLayout top = a.add(layer, a.row(), 0);
     a.pad(top, 12, 6);
-    top.addView(
-        a.icon(R.drawable.ic_arrow_left, "Return to app", "chat_back", this::close),
-        a.dp(48),
-        a.dp(48));
+    TextView normal = a.strong("Normal", 14, a.accent);
+    normal.setContentDescription("Return to normal mode");
+    normal.setGravity(Gravity.CENTER);
+    normal.setBackground(a.shape(a.tint, 22, false));
+    a.pad(normal, 14, 0);
+    a.action(normal, "chat_back", this::close);
+    top.addView(normal, WRAP, a.dp(48));
     LinearLayout titles = a.column();
     a.share(top, titles);
-    a.add(titles, a.heading("Aroha AI", 24), 0).setGravity(Gravity.CENTER);
+    a.add(titles, a.heading("Agent", 22), 0).setGravity(Gravity.CENTER);
     a.add(titles, a.text(a.host ? "Host assistant" : "Guest concierge", 13, a.sub), 3)
         .setGravity(Gravity.CENTER);
     top.addView(
@@ -244,7 +257,7 @@ final class ArohaChat {
       a.host ? "Switch to guest" : "Switch to host",
       "Appearance",
       "New conversation",
-      "Return to app"
+      "Normal mode"
     };
     android.app.AlertDialog dialog =
         new android.app.AlertDialog.Builder(
@@ -252,7 +265,7 @@ final class ArohaChat {
                 a.dark
                     ? android.app.AlertDialog.THEME_DEVICE_DEFAULT_DARK
                     : android.app.AlertDialog.THEME_DEVICE_DEFAULT_LIGHT)
-            .setTitle("Aroha AI")
+            .setTitle("Aroha Agent")
             .setItems(
                 names,
                 (d, i) -> {
@@ -327,7 +340,7 @@ final class ArohaChat {
             : new int[] {
               R.drawable.ic_bed_double, R.drawable.ic_tickets, R.drawable.ic_wallet_cards
             };
-    for (int i = 0; i < 3; i++) {
+    for (int i : promptOrder) {
       String prompt = examples[i];
       TextView t = a.add(prompts, a.strong(prompt, 15, a.ink), 10);
       t.setBackground(a.shape(a.card, 18, true));
@@ -360,7 +373,7 @@ final class ArohaChat {
       lp.width = WRAP;
       lp.gravity = Gravity.END;
     } else {
-      TextView name = a.add(thread, a.strong("Aroha AI", 14, a.accent), 19);
+      TextView name = a.add(thread, a.strong("Aroha Agent", 14, a.accent), 19);
       a.glyph(name, R.drawable.ic_ask, a.accent);
       a.add(thread, a.text(msg, 17, a.ink), 8);
     }
@@ -471,8 +484,25 @@ final class ArohaChat {
 
   void ask(String raw) {
     if (a.working || !open()) return;
+    String command = raw.trim().toLowerCase(Locale.ENGLISH);
+    if (Set.of("normal", "normal mode", "back to app", "exit agent").contains(command)) {
+      close();
+      return;
+    }
     sequence++;
     message(raw, true);
+    if (Set.of("alerts", "notifications", "show updates", "booking updates").contains(command)) {
+      answer("Review recent changes in your booking inbox.");
+      button("Open notifications", "alerts", () -> navigate("alerts"));
+      return;
+    }
+    if (Set.of("help", "what can you do?", "commands").contains(command)) {
+      answer(a.host ? "Review requests, see today’s arrivals or check room readiness."
+          : "Find a stay, track a booking or get ready for check-in.");
+      shortcutsInline();
+      bottom();
+      return;
+    }
     String t = raw.toLowerCase(Locale.ENGLISH);
     if (t.matches(".*\\b(cancel|delete|refund|not|never|don.t)\\b.*")) {
       answer("No changes made. Open Bookings to review your stays.");

@@ -129,6 +129,7 @@ final class BackendFlow {
       test.require("Review a pending request");
       test.click("Normal");
     });
+    test.awaitNormal();
     JSONObject access = obj("bookingId", first, "version", version);
     call(host, "guest-identity/preview", access, "FORBIDDEN");
     JSONObject approve = obj("id", first, "action", "approve", "expectedVersion", 1);
@@ -145,6 +146,7 @@ final class BackendFlow {
       test.require("Confirmed");
       test.click("Normal");
     });
+    test.awaitNormal();
     check(post(host, "guest-identity/preview", access).getString("contentBase64").length() > 10,
         "host preview after confirmation");
     post(host, "booking/booking-action?admin=1",

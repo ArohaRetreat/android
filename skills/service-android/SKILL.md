@@ -36,3 +36,5 @@ The required android-build context combines both debug APKs, the instrumentation
 ## Agent and backend acceptance
 
 Follow [the device and website guide](../../docs/android.md) after any role, alert, authentication or document change. Test Agent → Normal → Agent with an unsent draft. Preserve the underlying screen, separate role state and explicit confirmation. Use only synthetic data and the emulator flavor for BackendFlow. Test guest denial, host approval and decline, alert delivery and removal of test images. Report hosted-environment evidence separately.
+
+Wait for the Agent overlay to detach before asserting the Normal page or role. Keep the route and draft assertions after the bounded wait.

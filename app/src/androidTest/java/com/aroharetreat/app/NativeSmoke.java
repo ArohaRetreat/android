@@ -188,6 +188,17 @@ public final class NativeSmoke extends Instrumentation {
     android.os.SystemClock.sleep(500);
   }
 
+  void awaitNormal() {
+    long limit = android.os.SystemClock.elapsedRealtime() + 10000;
+    java.util.concurrent.atomic.AtomicBoolean open = new java.util.concurrent.atomic.AtomicBoolean();
+    do {
+      runOnMainSync(() -> open.set(app.chat.open()));
+      if (!open.get()) return;
+      android.os.SystemClock.sleep(50);
+    } while (android.os.SystemClock.elapsedRealtime() < limit);
+    throw new AssertionError("Agent did not return to normal mode");
+  }
+
   void appearanceSuite() throws Throwable {
     if (app.auth.getCurrentUser() != null) throw new AssertionError("Sign out first");
     onUi(() -> click("Try guest demo"));
@@ -196,6 +207,7 @@ public final class NativeSmoke extends Instrumentation {
       app.chat.field.setText("Weekend draft");
       click("Normal");
     });
+    awaitNormal();
     onUi(() -> {
       if (app.chat.open() || !"explore".equals(app.route)) throw new AssertionError("Lost guest page");
       click("Agent");
@@ -214,6 +226,7 @@ public final class NativeSmoke extends Instrumentation {
           app.chat.field.setText("Private guest draft");
           app.back();
         });
+    awaitNormal();
     onUi(() -> click("View as host"));
     onUi(() -> click("Agent"));
     onUi(
@@ -238,6 +251,7 @@ public final class NativeSmoke extends Instrumentation {
           require("Approved DEMO-103");
           app.back();
         });
+    awaitNormal();
     onUi(() -> click("View as guest"));
     onUi(() -> click("Agent"));
     onUi(
@@ -251,6 +265,7 @@ public final class NativeSmoke extends Instrumentation {
           require("Confirmed  ·  DEMO-103");
           app.back();
         });
+    awaitNormal();
     onUi(() -> app.go("account"));
     for (String theme : new String[] {"Light", "Dark"}) {
       onUi(() -> click(theme));
@@ -267,6 +282,7 @@ public final class NativeSmoke extends Instrumentation {
     }
     onUi(() -> click("Agent"));
     onUi(() -> app.back());
+    awaitNormal();
     onUi(
         () -> {
           click("Plum");
